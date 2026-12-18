@@ -50,7 +50,7 @@
             "properties": {
                 "ar_config": {
                     "type": "string",
-                    "pattern": "^\\S+\\.json$",
+                    "pattern": "^$|^\\S+\\.json$",
                     "format": "file-path",
                     "description": "The Arborator-specific config file for specifying the operations used when summarizing metadata and how such metadata should be displayed in the output."
                 },
@@ -94,7 +94,7 @@
                 "output_prefix": {
                     "type": "string",
                     "description": "Adds a prefix to output files: {output_prefix}_",
-                    "pattern": "^[a-zA-Z0-9_.-]+$"
+                    "pattern": "^[a-zA-Z0-9_.-]*$"
                 },
                 "prefix_include_date": {
                     "type": "boolean",
