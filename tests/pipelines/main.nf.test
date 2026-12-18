@@ -1726,8 +1726,8 @@ nextflow_pipeline {
         }
     }
 
-    test("Test prefix parameter: empty output_prefix and no date"){
-        tag "output_empty_prefix_no_date"
+    test("Test prefix parameter: empty string output_prefix and no date"){
+        tag "output_string_empty_prefix_no_date"
         when {
             params {
                 input = "$baseDir/tests/data/samplesheets/samplesheet.json"
@@ -1845,6 +1845,107 @@ nextflow_pipeline {
                 metadata_8_header = "special"
 
                 output_prefix              = null
+                prefix_include_date        = true
+
+                ar_tree_distances = "cophenetic"
+            }
+        }
+
+        then {
+
+            assert workflow.success
+            assert path("$launchDir/results").exists()
+
+            def combined_stdout = workflow.stdout.join(",")
+            assert combined_stdout.contains("JSON did not match schema") == false
+
+            // Check some of the files are renamed (iridanext.output.json file)
+
+            // Arborator files
+            def arboratorFiles = path("$launchDir/results/arborator/").list()
+
+            def cluster1 = arboratorFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_1_clusters\.tsv/ }.toString()
+            assert path(cluster1).exists()
+
+            def cluster2 = arboratorFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_2_clusters\.tsv/ }.toString()
+            assert path(cluster2).exists()
+
+            def loci_summary1 = arboratorFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_1_loci\.summary\.tsv/ }.toString()
+            assert path(loci_summary1).exists()
+
+            def loci_summary2 = arboratorFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_2_loci\.summary\.tsv/ }.toString()
+            assert path(loci_summary2).exists()
+
+            def matrix1 = arboratorFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_1_matrix\.tsv/ }.toString()
+            assert path(matrix1).exists()
+
+            def matrix2 = arboratorFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_2_matrix\.tsv/ }.toString()
+            assert path(matrix2).exists()
+
+            def metadata1 = arboratorFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_1_metadata\.tsv/ }.toString()
+            assert path(metadata1).exists()
+
+            def metadata2 = arboratorFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_2_metadata\.tsv/ }.toString()
+            assert path(metadata2).exists()
+
+            def outliers1 = arboratorFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_1_outliers\.tsv/ }.toString()
+            assert path(outliers1).exists()
+
+            def outliers2 = arboratorFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_2_outliers\.tsv/ }.toString()
+            assert path(outliers2).exists()
+
+            def profile1 = arboratorFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_1_profile\.tsv/ }.toString()
+            assert path(profile1).exists()
+
+            def profile2 = arboratorFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_2_profile\.tsv/ }.toString()
+            assert path(profile2).exists()
+
+            def cluster_summary = arboratorFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_cluster_summary\.tsv/ }.toString()
+            assert path(cluster_summary).exists()
+
+            def cluster_excel_summary = arboratorFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_cluster_summary\.xlsx/ }.toString()
+            assert path(cluster_summary).exists()
+
+            def metadata_included = arboratorFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_metadata\.included\.tsv/ }.toString()
+            assert path(metadata_included).exists()
+
+            def metadata_excel_included = arboratorFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_metadata\.linelist\.xlsx/ }.toString()
+            assert path(metadata_included).exists()
+
+            // Arborview Files
+            def arborViewFiles = path("$launchDir/results/arborview/").list()
+            def arborview1 = arborViewFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_1_arborview\.html/ }.toString()
+            assert path(arborview1).exists()
+
+            def arborview2 = arborViewFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_2_arborview\.html/ }.toString()
+            assert path(arborview2).exists()
+
+            // Misc. files
+            def metadataFiles = path("$launchDir/results/metadata/").list()
+            def metadata = metadataFiles.find { it.getFileName().toString() ==~ /\d{4}-\d{2}-\d{2}_aggregated_data\.tsv/ }.toString()
+            assert path(metadata).exists()
+
+        }
+    }
+
+   test("Test prefix parameter: empty string prefix and date"){
+        tag "output_empty_string_prefix_and_date"
+        when {
+            params {
+                input = "$baseDir/tests/data/samplesheets/samplesheet.json"
+                outdir = "results"
+
+                metadata_partition_name = "outbreak"
+                metadata_1_header = "organism"
+                metadata_2_header = "subtype"
+                metadata_3_header = "country"
+                metadata_4_header = "serovar"
+                metadata_5_header = "age"
+                metadata_6_header = "date"
+                metadata_7_header = "source"
+                metadata_8_header = "special"
+
+                output_prefix              = ""
                 prefix_include_date        = true
 
                 ar_tree_distances = "cophenetic"
