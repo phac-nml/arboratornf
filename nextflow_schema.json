@@ -50,7 +50,7 @@
             "properties": {
                 "ar_config": {
                     "type": "string",
-                    "pattern": "^\\S+\\.json$",
+                    "pattern": "^$|^\\S+\\.json$",
                     "format": "file-path",
                     "description": "The Arborator-specific config file for specifying the operations used when summarizing metadata and how such metadata should be displayed in the output."
                 },
@@ -94,7 +94,7 @@
                 "output_prefix": {
                     "type": "string",
                     "description": "Adds a prefix to output files: {output_prefix}_",
-                    "pattern": "^[a-zA-Z0-9_.-]+$"
+                    "pattern": "^[a-zA-Z0-9_.-]*$"
                 },
                 "prefix_include_date": {
                     "type": "boolean",
@@ -609,27 +609,6 @@
                     "default": true,
                     "fa_icon": "fas fa-check-square",
                     "hidden": true
-                },
-                "validationShowHiddenParams": {
-                    "type": "boolean",
-                    "fa_icon": "far fa-eye-slash",
-                    "description": "Show all params when using `--help`",
-                    "hidden": true,
-                    "help_text": "By default, parameters set as _hidden_ in the schema are not shown on the command line when a user runs with `--help`. Specifying this option will tell the pipeline to show all parameters."
-                },
-                "validationFailUnrecognisedParams": {
-                    "type": "boolean",
-                    "fa_icon": "far fa-check-circle",
-                    "description": "Validation of parameters fails when an unrecognised parameter is found.",
-                    "hidden": true,
-                    "help_text": "By default, when an unrecognised parameter is found, it returns a warinig."
-                },
-                "validationLenientMode": {
-                    "type": "boolean",
-                    "fa_icon": "far fa-check-circle",
-                    "description": "Validation of parameters in lenient more.",
-                    "hidden": true,
-                    "help_text": "Allows string values that are parseable as numbers or booleans. For further information see [JSONSchema docs](https://github.com/everit-org/json-schema#lenient-mode)."
                 }
             }
         }
