@@ -201,7 +201,7 @@ workflow CLUSTER_SPLITTER {
     nonempty_column_headers = merged_metadata_output.nonempty_column_headers
 
     // Build an Arborator config file if none was provided:
-    arborator_config = params.ar_config ? file(params.ar_config) : BUILD_CONFIG(nonempty_column_headers).config
+    arborator_config = params.ar_config ? file(params.ar_config, checkIfExists: true) : BUILD_CONFIG(nonempty_column_headers).config
 
     // Arborator:
     arborator_output = ARBORATOR(
