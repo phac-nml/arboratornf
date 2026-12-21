@@ -52,7 +52,6 @@
                     "type": "string",
                     "pattern": "^$|^\\S+\\.json$",
                     "format": "file-path",
-                    "default": null,
                     "description": "The Arborator-specific config file for specifying the operations used when summarizing metadata and how such metadata should be displayed in the output."
                 },
                 "ar_thresholds": {
