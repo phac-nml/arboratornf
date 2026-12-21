@@ -2596,6 +2596,25 @@ nextflow_pipeline {
         }
     }
 
+    test("Non-JSON passed to --ar_config"){
+        tag "ar_config_non_json"
+
+        when {
+            params {
+                input = "$baseDir/tests/data/samplesheets/samplesheet.json"
+                outdir = "results"
+                ar_config = "path/to/non_json_file.txt"
+            }
+        }
+
+        then {
+            assert workflow.success == false
+
+            def combined_stdout = workflow.stdout.join(",")
+            assert combined_stdout.contains("must be a path to a .json file with no whitespace")
+        }
+    }
+
     test("Empty string passed to --ar_config"){
         tag "ar_config_empty_string"
 
