@@ -2611,7 +2611,7 @@ nextflow_pipeline {
             assert workflow.success == false
 
             def combined_stdout = workflow.stdout.join(",")
-            assert combined_stdout.contains("must be a path to a .json file with no whitespace")
+            assert combined_stdout.contains("--ar_config must be a path to a .json file with no whitespace")
         }
     }
 
