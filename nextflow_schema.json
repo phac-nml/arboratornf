@@ -50,8 +50,15 @@
             "properties": {
                 "ar_config": {
                     "type": "string",
-                    "pattern": "^$|^\\S+\\.json$",
-                    "format": "file-path",
+                    "anyOf": [
+                        {
+                            "const": ""
+                        },
+                        {
+                            "pattern": "^\\S+\\.json$",
+                            "format": "file-path"
+                        }
+                    ],
                     "description": "The Arborator-specific config file for specifying the operations used when summarizing metadata and how such metadata should be displayed in the output."
                 },
                 "ar_thresholds": {
