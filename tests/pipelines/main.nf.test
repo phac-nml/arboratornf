@@ -2615,7 +2615,7 @@ nextflow_pipeline {
                 metadata_8_header = "special"
 
                 ar_tree_distances = "cophenetic"
-                ar_config = ""
+                ar_config = null
             }
         }
 
