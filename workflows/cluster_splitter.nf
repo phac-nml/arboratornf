@@ -58,6 +58,12 @@ workflow CLUSTER_SPLITTER {
     def processedIDs = [] as Set
     def processedMLST = [] as Set
 
+    // This check done here as IRIDA Next passes empty string "" by default, which will always fail the file-path format validation
+    // So, we've disabled the schema validation for empty string and handle it manually here
+    if (params.ar_config && !(params.ar_config ==~ /^\S+\.json$/)) {
+        error "--ar_config must be a path to a .json file with no whitespace: '${params.ar_config}'"
+    }
+
     pre_input = Channel.fromList(samplesheetToList(params.input, "assets/schema_input.json"))
     // and remove non-alphanumeric characters in sample_names (meta.id), whilst also correcting for duplicate sample_names (meta.id)
     .map { meta, mlst_path ->
@@ -201,7 +207,7 @@ workflow CLUSTER_SPLITTER {
     nonempty_column_headers = merged_metadata_output.nonempty_column_headers
 
     // Build an Arborator config file if none was provided:
-    arborator_config = params.ar_config ? file(params.ar_config) : BUILD_CONFIG(nonempty_column_headers).config
+    arborator_config = params.ar_config ? file(params.ar_config, checkIfExists: true) : BUILD_CONFIG(nonempty_column_headers).config
 
     // Arborator:
     arborator_output = ARBORATOR(

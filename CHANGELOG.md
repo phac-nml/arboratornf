@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Changed
 
 - Samplesheet metadata values now support special characters ( `""`, `\t`, `\n`, and `\`). [PR 90](https://github.com/phac-nml/arboratornf/pull/90)
+- Adjusted regexes/validation to allow for empty strings to be passed selected parameters: `--ar_config ""` and `--output_prefix ""`. [PR 91](https://github.com/phac-nml/arboratornf/pull/91)
+- Updated GitHub actions and workflows based on those from the `nf-core` pipeline template version `4.2.2`. Fixed a few `nf-core` linting errors. [PR 91](https://github.com/phac-nml/arboratornf/pull/91)
 
 ## [0.10.0] - 2026-10-04
 
