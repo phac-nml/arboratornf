@@ -39,6 +39,11 @@
                     "type": "boolean",
                     "default": false,
                     "description": "Skip samples with empty metadata partition values."
+                },
+                "preload_containers": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Pull all pipeline containers up-front (via minimal processes) before running the main pipeline."
                 }
             }
         },

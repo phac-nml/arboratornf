@@ -47,6 +47,10 @@ include { loadIridaSampleIds          } from 'plugin/nf-iridanext'
 
 workflow CLUSTER_SPLITTER {
 
+    take:
+    preload_done // value channel; samples are not emitted until this emits
+
+    main:
     ID_COLUMN = "sample_name"
     ID_COLUMN2 = "sample"
     CHARACTERS_TO_REPLACE = /[\t\n\r\\]/
@@ -64,7 +68,9 @@ workflow CLUSTER_SPLITTER {
         error "--ar_config must be a path to a .json file with no whitespace: '${params.ar_config}'"
     }
 
-    pre_input = Channel.fromList(samplesheetToList(params.input, "assets/schema_input.json"))
+    // Samplesheet is validated immediately, but samples are released only once preload_done emits
+    def samples = samplesheetToList(params.input, "assets/schema_input.json")
+    pre_input = preload_done.flatMap { samples }
     // and remove non-alphanumeric characters in sample_names (meta.id), whilst also correcting for duplicate sample_names (meta.id)
     .map { meta, mlst_path ->
             if (params.ignore_empty_metadata_partition)
