@@ -47,8 +47,6 @@ include { loadIridaSampleIds          } from 'plugin/nf-iridanext'
 
 workflow CLUSTER_SPLITTER {
 
-    def startTime = java.time.Instant.now().getEpochSecond()
-
     ID_COLUMN = "sample_name"
     ID_COLUMN2 = "sample"
     CHARACTERS_TO_REPLACE = /[\t\n\r\\]/
@@ -59,6 +57,12 @@ workflow CLUSTER_SPLITTER {
     // Track processed IDs
     def processedIDs = [] as Set
     def processedMLST = [] as Set
+
+    // This check done here as IRIDA Next passes empty string "" by default, which will always fail the file-path format validation
+    // So, we've disabled the schema validation for empty string and handle it manually here
+    if (params.ar_config && !(params.ar_config ==~ /^\S+\.json$/)) {
+        error "--ar_config must be a path to a .json file with no whitespace: '${params.ar_config}'"
+    }
 
     pre_input = Channel.fromList(samplesheetToList(params.input, "assets/schema_input.json"))
     // and remove non-alphanumeric characters in sample_names (meta.id), whilst also correcting for duplicate sample_names (meta.id)
@@ -203,7 +207,7 @@ workflow CLUSTER_SPLITTER {
     nonempty_column_headers = merged_metadata_output.nonempty_column_headers
 
     // Build an Arborator config file if none was provided:
-    arborator_config = params.ar_config ? file(params.ar_config) : BUILD_CONFIG(nonempty_column_headers).config
+    arborator_config = params.ar_config ? file(params.ar_config, checkIfExists: true) : BUILD_CONFIG(nonempty_column_headers).config
 
     // Arborator:
     arborator_output = ARBORATOR(
@@ -225,15 +229,6 @@ workflow CLUSTER_SPLITTER {
 
     metadata_for_trees = arborator_output.metadata.flatten().map{
         tuple(it.getParent().getName(), it)
-    }
-
-    def currTime = java.time.Instant.now().getEpochSecond()
-    def runTimeSeconds = currTime - startTime
-    while (runTimeSeconds < (3*60*60 + 20*60)) {
-        println "runTime seconds=${runTimeSeconds}, startTime=${startTime}, currTime=${currTime}, sleeping 5 mins"
-        sleep(5*60*1000)
-        currTime = java.time.Instant.now().getEpochSecond()
-        runTimeSeconds = currTime - startTime
     }
 
     trees_meta = trees.join(metadata_for_trees)
