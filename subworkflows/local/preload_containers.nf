@@ -144,6 +144,7 @@ process CUSTOM_DUMPSOFTWAREVERSIONS {
 }
 
 workflow PRELOAD_CONTAINERS {
+    main:
     ch = channel.value("a")
 
     ARBORATOR(ch)
@@ -153,4 +154,14 @@ workflow PRELOAD_CONTAINERS {
     LOCIDEX_MERGE(ch)
     ZIP_OUTPUT(ch)
     CUSTOM_DUMPSOFTWAREVERSIONS(ch)
+
+    // Emits a single value once all processes have completed
+    done = ARBORATOR.out
+        .mix(ARBOR_VIEW.out, COPY_FILE.out, LOCIDEX_CONCAT.out, LOCIDEX_MERGE.out,
+            ZIP_OUTPUT.out, CUSTOM_DUMPSOFTWAREVERSIONS.out)
+        .collect()
+        .map { true }
+
+    emit:
+    done
 }

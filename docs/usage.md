@@ -182,6 +182,7 @@ You can also generate such `YAML`/`JSON` files via [nf-core/launch](https://nf-c
 The optional parameters are as follows:
 
 - `--ignore_empty_metadata_partition`: If set to `true`, samples with an empty `metadata_partition` value in the samplesheet will be excluded from pipeline run.
+- `--preload_containers`: If set to `true`, runs a minimal process for each container used by the pipeline to force all containers to be pulled before the main pipeline starts (default: false).
 
 #### Arborator
 

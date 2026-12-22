@@ -5,6 +5,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## In progress
 
+## Added
+
+- Added `--preload_containers` parameter to pull all pipeline containers up-front before running the main pipeline.
+
 ## Changed
 
 - Samplesheet metadata values now support special characters ( `""`, `\t`, `\n`, and `\`). [PR 90](https://github.com/phac-nml/arboratornf/pull/90)
